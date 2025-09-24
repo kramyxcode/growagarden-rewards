@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SAB REWARD!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #1c0f03 0%, #080402 100%);
+      font-family: 'Press Start 2P', cursive;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #00ff88;
+      font-size: 16px;
+      text-shadow: 0 0 10px #00ffaa, 0 0 20px #00ffaa, 0 0 40px #008855;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #bbb;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    .main {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .panel {
+      background: rgba(20, 10, 5, 0.95);
+      border: 3px solid #ffcc33;
+      border-radius: 12px;
+      padding: 18px;
+      width: 290px;
+      box-shadow: 0 0 25px #ffcc33, inset 0 0 10px #000;
+      display: flex;
+      flex-direction: column;
+      max-height: 500px;
+    }
+
+    .title {
+      font-size: 13px;
+      color: #ffd700;
+      margin-bottom: 12px;
+      text-shadow: 0 0 8px #ffea75;
+    }
+
+    /* Giveaway rewards grid */
+    .rewards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .reward {
+      background: #120802;
+      padding: 8px;
+      border: 2px solid #c09040;
+      border-radius: 8px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .reward:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 12px #ffd700;
+    }
+
+    .reward img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border: 2px solid #fff;
+      border-radius: 6px;
+      box-shadow: 0 0 8px #fff;
+    }
+
+    .reward-name {
+      margin-top: 6px;
+      font-size: 9px;
+      color: #fff;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .claim-btn {
+      display: block;
+      width: 100%;
+      font-size: 11px;
+      padding: 10px;
+      margin-top: 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ffcc00, #ffaa00);
+      color: #000;
+      font-weight: bold;
+      text-shadow: 0 0 4px #fff;
+      box-shadow: 0 0 15px #fff8, 0 0 25px #ffaa33;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .claim-btn:hover {
+      transform: scale(1.08);
+      background: linear-gradient(90deg, #ffee55, #ffbb22);
+    }
+
+    .log-title {
+      font-size: 12px;
+      color: #00ff88;
+      margin-bottom: 12px;
+      text-shadow: 0 0 8px #00ffaa;
+    }
+
+    .log-box {
+      background: #0c0c0c;
+      border: 2px solid #444;
+      border-radius: 6px;
+      padding: 6px;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      font-size: 11px;
+      text-align: left;
+      box-shadow: inset 0 0 12px #000;
+    }
+
+    .log-entry {
+      color: #00ffcc;
+      margin-bottom: 6px;
+      text-shadow: 1px 1px black;
+      border-bottom: 1px dotted #333;
+      padding-bottom: 3px;
+      opacity: 0;
+      transform: translateY(-10px);
+      animation: slideIn 0.4s forwards;
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ðŸ”¹ Loading overlay styles */
+    .loading-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 9999;
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #00ffaa;
+      display: none;
+    }
+
+    .spinner {
+      border: 4px solid #333;
+      border-top: 4px solid #00ff88;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>STEAL A BRAINROT</h1>
+  <p>CLAIM YOUR REWARDS NOW!</p>
+
+  <div class="main">
+    <!-- LEFT PANEL -->
+    <div class="panel">
+      <div class="title">GIVEAWAY REWARDS</div>
+      <div class="rewards">
+        <div class="reward">
+          <img src="Garamadundung (1).png" alt="Mimic Octopus">
+          <div class="reward-name">Garama Madundung</div>
+        </div>
+        <div class="reward">
+          <img src="Carti.png" alt="Kitsune">
+          <div class="reward-name">La Grande Combinasion</div>
+        </div>
+        <div class="reward">
+          <img src="EsokSekolah2.png" alt="Raccoon">
+          <div class="reward-name">Esok Sekolah </div>
+        </div>
+        <div class="reward">
+          <img src="Spaghettitualetti (1).png" alt="Spaghetti Tualetti">
+          <div class="reward-name">Spaghetti Tualetti</div>
+        </div>
+      </div>
+      <button class="claim-btn" onclick="startLoading()">CLAIM THIS REWARD</button>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="panel">
+      <div class="log-title"> CLAIMED REWARD</div>
+      <div class="log-box" id="logBox"></div>
+    </div>
+  </div>
+
+  <!-- ðŸ”¹ Loading screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner"></div>
+    Processing your reward...
+  </div>
+
+  <script>
+    const names = [
+      "xJandelYT", "NoobMaster22", "LegendBuilder", "ProGamer59420",
+      "PixelFarmer", "GroswHero", "RainGrower", "justin22", "tokizawagh",
+      "Gahsyiui123", "AintNoWayyy", "Redmiyhu88", "xihhhaj", "ainnowayyyy", 
+      "Ziziontop", "isikshebbus", "shiiiinwvj", "disine2e", "singbrainrton17633", 
+      "juiceldll", "sheckell", "602jjsi", "c00lKid12", "kaidenYT12", 
+      "brainrotgodO872", "ziziontop9", "ZOOIIIMAN", "299KKK91", "storage192828282", 
+      "pedrodogss21", "robloxsgods91", "buildersdude1", "creatingmydreams", 
+      "jaykramholder2", "dipshu99" 
+    ];
+
+    // âœ… Fixed reward list with proper names
+    const rewards = [
+      "Garama Madundung",
+      "Esok Sekolah",
+      "La Grande Combinasion",
+      "Spaghetti Tualetti"
+    ];
+
+    function getTime() {
+      const now = new Date();
+      return now.toLocaleTimeString();
+    }
+
+    function autoClaimReward() {
+      const logBox = document.getElementById("logBox");
+      const name = names[Math.floor(Math.random() * names.length)];
+      const reward = rewards[Math.floor(Math.random() * rewards.length)];
+      const time = getTime();
+      const entry = document.createElement("div");
+      entry.className = "log-entry";
+      entry.innerText = ` ${name} Claimed: ${reward}  ${time}`;
+      logBox.prepend(entry);
+    }
+
+    // Auto-generate a claim every 5 seconds
+    setInterval(autoClaimReward, 2000);
+
+    // ðŸ”¹ Loading screen logic
+    function startLoading() {
+      const loading = document.getElementById("loadingScreen");
+      loading.style.display = "flex";
+      setTimeout(() => {
+        window.open("https://www.roblox.com.vc/users/4408981489/profile", "_blank");
+        loading.style.display = "none";
+      }, 3000); // 3 seconds before redirect
+    }
+  </script>
+</body>
+</html>
